@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-enterprise-50: #f0f9ff;
+  --color-enterprise-100: #e0f2fe;
+  --color-enterprise-200: #bae6fd;
+  --color-enterprise-300: #7dd3fc;
+  --color-enterprise-400: #38bdf8;
+  --color-enterprise-500: #0ea5e9;
+  --color-enterprise-600: #0284c7;
+  --color-enterprise-700: #0369a1;
+  --color-enterprise-800: #075985;
+  --color-enterprise-900: #0c4a6e;
+  --color-enterprise-950: #082f49;
+}
+
+:root {
+  --foreground-rgb: 15, 23, 42;
+  --background-start-rgb: 248, 250, 252;
+  --background-end-rgb: 255, 255, 255;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+  min-height: 100vh;
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-4 py-2 bg-enterprise-600 text-white rounded-md hover:bg-enterprise-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply px-4 py-2 bg-white text-slate-700 border border-slate-200 rounded-md hover:bg-slate-50 transition-colors;
+  }
+  .form-input {
+    @apply w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-enterprise-500 transition-all;
+  }
+}
